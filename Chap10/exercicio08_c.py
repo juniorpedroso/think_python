@@ -38,7 +38,7 @@ def input_numero(mensagem, minimo=0, maximo=None):
 def menu():
     print('''
 ╔══════════════════════════════════╗
-║   🏍️  SISTEMA DE GARAGEM  🏍️    ║
+║   🏍️  SISTEMA DE GARAGEM  🏍️       ║
 ╠══════════════════════════════════╣
 ║  1 - Cadastrar motocicleta       ║
 ║  2 - Consultar motocicleta       ║
