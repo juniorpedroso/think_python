@@ -76,8 +76,12 @@ def menu():
 
 def print_moto(motocicleta):
     # Função para imprimir as características da motocicleta
-    for i in range(len(motocicleta)):
-        print(f'{titulo[i]}: {motocicleta[i]}')
+    for nome, valor in zip(titulo, motocicleta):
+        
+        if nome == 'Preço':
+            valor = f'R$ {formatar_brasil(valor, 2)}'        
+
+        print(f'{nome}: {valor}')
 
 def formatar_brasil(valor, decimais=0):
     """Formata um número no padrão brasileiro (1.234,56)"""
@@ -137,24 +141,27 @@ def main():
             listar_motos()
 
         # opcao para consultar motocicleta
-        if opcao == 2:
+        elif opcao == 2:
             consulta_moto()
 
         # opção que mostra a quantidade motocicletas cadastradas
-        if opcao == 3:
+        elif opcao == 3:
             quantidade_motos()
 
-        if opcao == 4:
+        # opção para mostrar a motocicleta mais cara
+        elif opcao == 4:
             mais_cara()
 
-        if opcao == 5:
+        # opção para mostrar o preço médio das motocicletas
+        elif opcao == 5:
             preco_medio()
         
+        # opção para sair do programa
         elif opcao == 0:
             print('Saindo do programa......')
             break
         
-        elif opcao == -1:
+        else:
             print('Tente novamente!')
 
 
