@@ -12,3 +12,5 @@ palavras = texto.split()
 
 for palavra in palavras:
     print(limpar_palavra(palavra))
+
+print(pontuacao)
