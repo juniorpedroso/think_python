@@ -1,0 +1,4 @@
+Modelo: Himalayan
+Ano: 2026
+Cilindrada: 450 cc
+Quilometragem: 3500 Km
