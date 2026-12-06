@@ -1,0 +1,6 @@
+extensoes:
+- jpg
+- jpeg
+- png
+pasta_dados: dados
+pasta_fotos: fotos

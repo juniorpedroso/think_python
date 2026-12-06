@@ -1,0 +1,4 @@
+Modelo: Inteceptor
+Ano: 2025
+Cilindrada: 650 cc
+Quilometragem: 6000 Km
