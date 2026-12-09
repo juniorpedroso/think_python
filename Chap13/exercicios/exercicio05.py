@@ -23,8 +23,6 @@ Desafio extra: encerre o programa e execute novamente. Verifique se as informaç
 '''
 import shelve
 
-motocicleta = {}
-
 # Função auxiliar para validar entrada numérica
 def input_numero(mensagem, minimo=0, maximo=None):
     """Função auxiliar para validar entrada numérica"""
@@ -83,7 +81,7 @@ def cadastro_moto():
     }
 
     # Abre o banco de dados
-    with shelve.open(r'dados_motos\motocicletas') as db:
+    with shelve.open(r'dados_motos\garagem') as db:
 
         # Pega todas as chaves numéricas existentes e descobre o maior número
         codigos = [int(k) for k in db.keys() if k.isdigit()]
@@ -100,7 +98,7 @@ def cadastro_moto():
 def listar_moto():
     print('\nLISTA DE MOTOCICLETAS')
 
-    with shelve.open(r'dados_motos\motocicletas') as db:
+    with shelve.open(r'dados_motos\garagem') as db:
         for chave, valor in db.items():
             print(f'{chave}: {valor}')
             
@@ -112,7 +110,7 @@ def consulta_moto():
     print('\nCONSULTAR MOTOCICLETAS')
 
     moto_consulta = input('Digite a moto para consultar: ').strip().lower()
-    with shelve.open(r'dados_motos\motocicletas') as db:
+    with shelve.open(r'dados_motos\garagem') as db:
         for moto in db.values():
             if moto_consulta == moto['modelo'].lower():
                 print('MOTOCICLETA CADASTRADA')
@@ -129,7 +127,7 @@ def exclui_moto():
     print('\nEXCLUIR MOTOCICLETA')
     
     moto_consulta = input('Digite a moto para excluir: ').strip().lower()
-    with shelve.open(r'dados_motos\motocicletas') as db:
+    with shelve.open(r'dados_motos\garagem') as db:
         for codigo, moto in db.items():
             if moto_consulta == moto['modelo'].lower():
                 print(f"Modelo: {moto['modelo']}")
@@ -149,6 +147,46 @@ def exclui_moto():
 # Função de atualizar quilometragem
 def atualiza_km():
     print('\nATUALIZAR QUILOMETRAGEM')
+
+    moto_consulta = input('Digite a moto para atualizar quilometragem: ').strip().lower()
+    with shelve.open(r'dados_motos\garagem') as db:
+        for codigo, moto in db.items():
+            if moto_consulta == moto['modelo'].lower():
+                print(f"Modelo: {moto['modelo']}")
+                print(f"Ano: {moto['ano']}")
+                print(f"Cilindrada: {moto['cilindrada']} cc")
+                print(f"Quilometragem: {moto['quilometragem']} km")
+                
+                nova_quilometragem = input_numero('Digite a nova quilometragem: ')
+
+                if nova_quilometragem < int(moto['quilometragem']):
+                    altera = input('Quilometragem digitada é menor que a cadastrada, confirma alteração? S/N: ').strip().lower()
+                    if altera == 's':
+                        moto['quilometragem'] = nova_quilometragem
+                        
+                        # confirma a gravação no Banco de Dados
+                        db[codigo] = moto
+                        print('Quilometragem atualizada com sucesso!')
+                        return
+                    
+                    if altera == 'n':
+                        return
+
+                elif nova_quilometragem == int(moto['quilometragem']):
+                    print('Você digitou a mesma quilometragem')
+                    return
+
+                elif nova_quilometragem > int(moto['quilometragem']):
+                    moto['quilometragem'] = nova_quilometragem
+                    
+                    # confirma a gravação no Banco de Dados
+                    db[codigo] = moto
+                    print('Quilometragem atualizada com sucesso!')
+                    return
+                    
+                
+        print(f'A motocicleta {moto_consulta} não está cadastrada!')
+
 
 
 opcao = 1
